@@ -20,7 +20,12 @@ export default function Menu() {
           <TouchableOpacity
             key={index}
             style={styles.category}
-            onPress={() => router.push(`/foodcat/${item.category}`)}
+            onPress={() =>
+              router.push({
+                pathname: "/foodcat/[category]",
+                params: { category: item.category },
+              })
+            }
             // onPress={() => console.log("Food ID:", item.id)}
           >
             <Text style={styles.categoryIcon}>{item.icon}</Text>
